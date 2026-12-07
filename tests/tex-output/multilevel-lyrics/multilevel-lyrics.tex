@@ -5,6 +5,9 @@
 
 \setlength{\parindent}{0pt}
 \gresetinitiallines{0}
+% the additional lyric lines push the baseline down, so a staff with
+% several of them is taller than baselineskip: separate staves by lineskip
+\grechangedim{lineskip}{0.25 cm plus 1pt}{scalable}
 
 \section*{Complete litany (\texttt{lyricstackseparation} default)}
 {\gresetinitiallines{1}%
