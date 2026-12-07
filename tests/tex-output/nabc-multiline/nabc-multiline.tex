@@ -3,7 +3,7 @@
 
 % Test for arbitrary NABC voice stacking and configurable above/below placement:
 % - auto mode with 4 voices: {1,3} above (1 closest to staff), {2,4} below (2 closest to staff)
-% - explicit \gresetnabclines: all above, all below, reordered, partial auto, omitted voice
+% - explicit \gresetnabcvoices: all above, all below, reordered, partial auto, omitted voice
 % - local TeX group scoping and auto reset
 
 \documentclass[11pt]{article}
@@ -41,26 +41,26 @@
 \gregorioscore[a]{nabc-multiline}
 
 \section*{2. All voices above (1,2,3)}
-\gresetnabclines{1,2,3}{}
+\gresetnabcvoices{1,2,3}{}
 \gregorioscore[a]{nabc-multiline}
 
 \section*{3. All voices below (1,2,3)}
-\gresetnabclines{}{1,2,3}
+\gresetnabcvoices{}{1,2,3}
 \gregorioscore[a]{nabc-multiline}
 
 \section*{4. Reordered staff-outward (3,1 above; 4,2 below)}
-\gresetnabclines{3,1}{4,2}
+\gresetnabcvoices{3,1}{4,2}
 \gregorioscore[a]{nabc-multiline}
 
 \section*{5. Local group scoping and auto reset}
-\gresetnabclines{2}{1}
-{\gresetnabclines{1,2,3,4}{}\gregorioscore[a]{nabc-multiline}}
+\gresetnabcvoices{2}{1}
+{\gresetnabcvoices{1,2,3,4}{}\gregorioscore[a]{nabc-multiline}}
 % Reverts to {2}{1} outside the group:
 \gregorioscore[a]{nabc-multiline}
 
-\gresetnabclines{auto}{auto}
+\gresetnabcvoices{auto}{auto}
 \section*{6. Partial \texttt{auto} placement (\{1,4\}\{auto\})}
-\gresetnabclines{1,4}{auto}
+\gresetnabcvoices{1,4}{auto}
 \gregorioscore[a]{nabc-multiline}
 
 \end{document}

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Verify that \gresetnabclines rejects duplicate or non-positive voice numbers
+# Verify that \gresetnabcvoices rejects duplicate or non-positive voice numbers
 # and keeps the previous specification, that a voice omitted from
-# \gresetnabclines is reported, and that gregorio rejects invalid nabc-lines.
+# \gresetnabcvoices is reported, and that gregorio rejects invalid nabc-lines.
 
 set -u
 out=$(mktemp -d)
@@ -30,8 +30,8 @@ EOF
     fi
 }
 
-check_invalid "dup" '\gresetnabclines{1,2}{2}' "Duplicate NABC voice 2"
-check_invalid "zero" '\gresetnabclines{0}{1}' 'Invalid voice number "0"'
+check_invalid "dup" '\gresetnabcvoices{1,2}{2}' "Duplicate NABC voice 2"
+check_invalid "zero" '\gresetnabcvoices{0}{1}' 'Invalid voice number "0"'
 
 # An invalid specification must not replace the previous valid one.
 cat > "$out/keep.tex" <<'EOF'
@@ -39,24 +39,24 @@ cat > "$out/keep.tex" <<'EOF'
 \usepackage[allowdeprecated=false]{gregoriotex}
 \makeatletter
 \begin{document}
-\gresetnabclines{1,3}{2}
-\gresetnabclines{1,1}{}
+\gresetnabcvoices{1,3}{2}
+\gresetnabcvoices{1,1}{}
 \typeout{SPEC=[\gre@nabc@above@spec][\gre@nabc@below@spec]}
 \end{document}
 EOF
 lualatex --interaction=nonstopmode --output-directory="$out" "$out/keep.tex" > "$out/keep.out" 2>&1
 if ! grep -qF 'SPEC=[1,3][2]' "$out/keep.log"; then
-    echo "keep: an invalid \\gresetnabclines replaced the previous specification"
+    echo "keep: an invalid \\gresetnabcvoices replaced the previous specification"
     cat "$out/keep.log"
     exit 1
 fi
 
-# A voice of the score left out of \gresetnabclines is reported.
+# A voice of the score left out of \gresetnabcvoices is reported.
 cat > "$out/omit.tex" <<'EOF'
 \documentclass{article}
 \usepackage[allowdeprecated=false]{gregoriotex}
 \begin{document}
-\gresetnabclines{1}{2}
+\gresetnabcvoices{1}{2}
 \directlua{gregoriotex.direct_gabc("(c4) A(g|vi|pe|cl)", "nabc-lines:3;", true)}
 \end{document}
 EOF
